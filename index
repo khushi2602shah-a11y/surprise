@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where are you, Hett? 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffe1eb, #ffc6d9, #ffeaf1);
+    color: #78364f;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+}
+
+.card {
+    background: rgba(255,255,255,0.85);
+    width: 100%;
+    max-width: 440px;
+    padding: 35px 22px;
+    border-radius: 30px;
+    box-shadow: 0 12px 40px rgba(180, 70, 110, 0.15);
+    position: relative;
+    z-index: 2;
+}
+
+.emoji {
+    font-size: 55px;
+    animation: bounce 1.5s infinite;
+}
+
+h1 {
+    font-size: 32px;
+    margin: 18px 0;
+    color: #d94e80;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 12px 0;
+}
+
+button {
+    background: #ed6595;
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 12px 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(200,70,120,0.2);
+}
+
+button:hover {
+    background: #d9447b;
+    transform: scale(1.06);
+}
+
+.secondary {
+    background: #f5b2c9;
+    color: #78364f;
+}
+
+.hidden {
+    display: none;
+}
+
+.message {
+    background: #fff0f5;
+    padding: 20px;
+    border-radius: 20px;
+    margin-top: 20px;
+    animation: appear 0.7s ease;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.footer {
+    font-size: 12px;
+    margin-top: 25px;
+    opacity: 0.7;
+}
+
+#finalMessage {
+    color: #c83d76;
+    font-weight: bold;
+    font-size: 19px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+    <div class="emoji">💌</div>
+
+    <h1>HEYYYY HETTTT!!</h1>
+
+    <p>Excuse me, Mr. Hett...</p>
+    <p>Can you please explain where you have disappeared? 👀</p>
+
+    <h2 style="margin:20px 0;color:#e45b8d;">
+        Kidhaarrrr hooooo? 😭
+    </h2>
+
+    <p>Someone is missing you VERY MUCH.</p>
+    <p>And by someone, I mean ME. Obviously. 🙄❤️</p>
+
+    <button onclick="showMessage()">
+        Click here, mister 👀
+    </button>
+
+    <div id="message1" class="message hidden">
+        <h2>OH, YOU CLICKED! 🥹</h2>
+        <p>
+            Okay, listen...</p>
+        <p>
+            I don't know what you're doing right now,
+            but I hope you know that someone is thinking
+            about you.
+        </p>
+        <p>And yes, that someone is still ME. 😂💕</p>
+
+        <button onclick="showFinal()">
+            One more surprise 🎁
+        </button>
+    </div>
+
+    <div id="message2" class="message hidden">
+        <div style="font-size:45px;">🥺❤️</div>
+        <h2>Hett, I miss you!</h2>
+        <p id="finalMessage">
+            Kidhaarrrr hooooo?
+        </p>
+        <p>
+            I wish you were here right now.
+            I would give you the biggest hug
+            and probably annoy you for the rest of the day. 🤭
+        </p>
+        <p>
+            Sending you unlimited kisses and hugs.
+        </p>
+        <h2>LOVE YOUUUU!! 💗</h2>
+        <p>Now come back to me, pleaseee! 😤</p>
+    </div>
+
+    <button class="secondary" onclick="showLove()">
+        Emergency Hug Button 🤗
+    </button>
+
+    <div id="hugMessage" class="message hidden">
+        🤗 VIRTUAL HUG DELIVERED!
+        <p>Duration: Until I see you again. ❤️</p>
+    </div>
+
+    <div class="footer">
+        Made with 1000% love (and a little drama) 💗
+    </div>
+
+</div>
+</div>
+
+<script>
+
+function showMessage() {
+    document.getElementById("message1").classList.remove("hidden");
+    document.getElementById("message1").scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+}
+
+function showFinal() {
+    document.getElementById("message2").classList.remove("hidden");
+    document.getElementById("message2").scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+
+    for (let i = 0; i < 20; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+}
+
+function showLove() {
+    document.getElementById("hugMessage").classList.remove("hidden");
+    createHeart();
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+
+    const hearts = ["❤️", "💗", "💕", "💖", "💘", "🥰"];
+    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (18 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+// Floating hearts continuously
+setInterval(createHeart, 650);
+
+</script>
+
+</body>
+</html>
